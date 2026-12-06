@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: geoclima
+
+  datasource:
+    url: jdbc:postgresql://localhost:5433/geoclima
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  jackson:
+    mapper:
+      accept-case-insensitive-enums: true
+
+  web:
+    error:
+      include-message: always
