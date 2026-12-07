@@ -1,6 +1,8 @@
 package br.com.unifacisa.geoclima.service;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import br.com.unifacisa.geoclima.controller.response.MunicipioHomeResponse;
 import br.com.unifacisa.geoclima.domain.Municipio;
@@ -23,4 +25,11 @@ public class MunicipioService {
 
         return MunicipioMapper.toHomeResponse(municipio);
     }
+
+    public String buscarLimiteGeoJson(String codigoIbge) {
+
+        return municipioRepository.buscarLimiteGeoJson(codigoIbge)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Limite territorial não encontrado para o município informado."));
+    }
 }
+

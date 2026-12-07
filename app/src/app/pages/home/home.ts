@@ -1,0 +1,56 @@
+import { Component, inject, OnInit, signal } from '@angular/core';
+import { MunicipioService } from '../../services/municipio.service';
+import { Municipio } from '../../models/municipio.model';
+import { Mapa } from '../../components/mapa/mapa';
+import { finalize, forkJoin } from 'rxjs';
+import { LimiteMunicipal } from '../../models/limite-municipal.model';
+import { CamadaGeograficaService } from '../../services/camada-geografica.service';
+import { CamadaTermica } from '../../models/camada-termica.model';
+
+@Component({
+  imports: [Mapa],
+  selector: 'app-home',
+  styleUrl: './home.css',
+  templateUrl: './home.html',
+})
+export class Home implements OnInit {
+
+  private municipioService = inject(MunicipioService);
+
+  municipio: Municipio | null = null;
+
+  public readonly carregando = signal(false);
+  erro: string | null = null;
+
+  limiteMunicipal: LimiteMunicipal | null = null;
+
+  private camadaGeograficaService = inject(CamadaGeograficaService);
+
+  camadaTermica: CamadaTermica | null = null;
+
+  ngOnInit(): void {
+
+    this.carregando.set(true);
+    forkJoin({
+      municipio: this.municipioService.buscarMunicipioInicial(),
+      limite: this.municipioService.buscarLimiteMunicipal('2504009'),
+      camadaTermica: this.camadaGeograficaService.buscarCamadaTermica(
+        '90d14e46-2a9b-43cc-b6e8-152ab9c7e798'
+      )
+    })
+    .pipe(finalize(() => {
+      this.carregando.set(false);
+    }))
+    .subscribe({
+      next: (resposta) => {
+        this.municipio = resposta.municipio;
+        this.limiteMunicipal = resposta.limite;
+        this.camadaTermica = resposta.camadaTermica;
+      },
+      error: (erro) => {
+        console.error('Erro ao carregar dados:', erro);
+        this.erro = 'Não foi possível carregar os dados do município.';
+      }
+    });
+  }
+}

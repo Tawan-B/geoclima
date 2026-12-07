@@ -1,0 +1,18 @@
+<main>
+  <h1>GeoClima</h1>
+
+  @if (carregando()) {
+    <p>Carregando município...</p>
+  } @else if (erro) {
+    <p>{{ erro }}</p>
+  } @else if (municipio && limiteMunicipal && camadaTermica) {
+    <h2>{{ municipio.nome }} - {{ municipio.uf }}</h2>
+
+    <app-mapa
+      [configuracao]="municipio.mapa"
+      [nomeMunicipio]="municipio.nome"
+      [limite]="limiteMunicipal"
+      [camadaTermica]="camadaTermica"
+    />
+  }
+</main>
