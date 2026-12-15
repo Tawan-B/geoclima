@@ -14,46 +14,111 @@
     <strong>{{ celula.nome }}</strong>
 
     <div class="resumo-temperatura">
-      <span>Temperatura atual</span>
-      <strong>{{ celula.temperatura | number:'1.2-2' }} {{ celula.unidade }}</strong>
+      <span>Temperatura original</span>
+      <strong>
+        {{ celula.temperatura | number:'1.2-2' }} {{ celula.unidade }}
+      </strong>
     </div>
   </div>
 
   <div class="intervencao-conteudo">
+
     <div>
       <h3>Intervenções disponíveis</h3>
-      <p>Selecione uma ação para modificar as características ambientais da região.</p>
+      <p>Escolha uma estratégia para explorar seus possíveis impactos.</p>
     </div>
 
-    <div class="opcao-intervencao">
-      <div class="opcao-icone">🌳</div>
+    <!-- Intervenção funcional -->
+    <section class="intervencao-selecao">
+
+      <div class="opcao-titulo">
+        <div class="opcao-icone">🌳</div>
+
+        <div class="opcao-texto">
+          <strong>Arborização</strong>
+          <small>Aumentar a cobertura arbórea da célula.</small>
+        </div>
+
+        <span class="opcao-status">Disponível</span>
+      </div>
+
+      <div class="controle-cobertura">
+
+        <div class="controle-cabecalho">
+          <label for="cobertura">
+            Cobertura arbórea
+          </label>
+
+          <strong>{{ coberturaArborea }}%</strong>
+        </div>
+
+        <input
+          id="cobertura"
+          type="range"
+          min="0"
+          max="60"
+          step="5"
+          [value]="coberturaArborea"
+          (input)="atualizarCobertura($event)"
+        />
+
+        <div class="controle-limites">
+          <span>0%</span>
+          <span>60%</span>
+        </div>
+
+      </div>
+
+      <div class="resultado-simulacao">
+
+        <span class="resultado-titulo">RESULTADO PROJETADO</span>
+
+        <div class="resultado-linha">
+          <span>Redução estimada</span>
+
+          <strong class="valor-reducao">
+            −{{ reducaoTemperatura | number:'1.2-2' }} °C
+          </strong>
+        </div>
+
+        <div class="resultado-temperatura">
+          <span>Temperatura projetada</span>
+
+          <strong>
+            {{ temperaturaProjetada | number:'1.2-2' }}
+            {{ celula.unidade }}
+          </strong>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- Segunda intervenção: apenas visual -->
+    <div class="opcao-intervencao opcao-indisponivel">
+
+      <div class="opcao-icone">🏙️</div>
 
       <div class="opcao-texto">
-        <strong>Arborização</strong>
-        <small>Aumentar a cobertura de árvores na região.</small>
+        <strong>Materiais e superfícies frias</strong>
+        <small>
+          Telhados refletivos e pavimentos permeáveis para reduzir
+          a absorção de calor.
+        </small>
       </div>
 
       <span class="opcao-seta">›</span>
-    </div>
 
-    <div class="opcao-intervencao">
-      <div class="opcao-icone">🌿</div>
-
-      <div class="opcao-texto">
-        <strong>Ampliação de área verde</strong>
-        <small>Adicionar ou ampliar espaços vegetados.</small>
-      </div>
-
-      <span class="opcao-seta">›</span>
     </div>
 
     <div class="aviso-intervencao">
-      <strong>Sobre as simulações</strong>
+      <strong>Sobre a simulação</strong>
       <p>
-        Os resultados serão estimativas baseadas nas intervenções
-        aplicadas à célula selecionada.
+        Os resultados são estimativas didáticas baseadas nos parâmetros
+        definidos pelo projeto, não medições ou previsões reais.
       </p>
     </div>
+
   </div>
 
   <button
@@ -63,3 +128,4 @@
   </button>
 
 </aside>
+
