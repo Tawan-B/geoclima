@@ -3,12 +3,12 @@ import {
   Component,
   ElementRef,
   Input,
-  Output,
-  EventEmitter,
   OnDestroy,
   ViewChild,
   NgZone,
-  inject
+  inject,
+  Output,
+  EventEmitter
 } from '@angular/core';
 
 import { CelulaSelecionada } from '../../models/celula-selecionada.model';
@@ -50,7 +50,7 @@ export class Mapa implements AfterViewInit, OnDestroy {
 
   private camadaSelecionada: L.Path | null = null;
 
-    @Output()
+  @Output()
   celulaSelecionadaChange = new EventEmitter<CelulaSelecionada>();
 
   @Output()
@@ -156,12 +156,15 @@ export class Mapa implements AfterViewInit, OnDestroy {
         botao.textContent = 'Simular intervenção';
         botao.className = 'botao-simular';
 
-        botao.addEventListener('click', () => {
-        this.zone.run(() => {
-          this.solicitarIntervencao.emit();
-          this.mapa.closePopup();
+        botao.addEventListener('click', (evento) => {
+          L.DomEvent.stopPropagation(evento);
+
+          this.selecionarCelula(feature, layer);
+
+          this.zone.run(() => {
+            this.solicitarIntervencao.emit();
+          });
         });
-      });
 
         popup.append(
           titulo,
@@ -182,8 +185,6 @@ export class Mapa implements AfterViewInit, OnDestroy {
 
   private selecionarCelula(feature: any, layer: L.Layer): void {
 
-    console.log('CLIQUE DETECTADO:', feature.properties);
-
     const propriedades = feature.properties;
 
     if (this.camadaSelecionada) {
@@ -192,13 +193,6 @@ export class Mapa implements AfterViewInit, OnDestroy {
 
     if (layer instanceof L.Path) {
       this.camadaSelecionada = layer;
-
-      layer.setStyle({
-        color: '#ffffff',
-        weight: 3,
-        opacity: 1,
-        fillOpacity: 1
-      });
 
       layer.bringToFront();
     }

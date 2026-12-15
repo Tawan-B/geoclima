@@ -8,9 +8,10 @@ import { CamadaGeograficaService } from '../../services/camada-geografica.servic
 import { CamadaTermica } from '../../models/camada-termica.model';
 import { Intervencao } from '../../components/intervencao/intervencao';
 import { CelulaSelecionada } from '../../models/celula-selecionada.model';
+import { PrevisaoCard } from '../../components/previsao-card/previsao-card';
 
 @Component({
-  imports: [Mapa, Intervencao],
+  imports: [Mapa, Intervencao, PrevisaoCard],
   selector: 'app-home',
   styleUrl: './home.css',
   templateUrl: './home.html',

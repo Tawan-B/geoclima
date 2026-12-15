@@ -1,0 +1,155 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.previsao-card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 20px;
+
+  background: #ffffff;
+  border: 1px solid var(--color-border-card);
+  border-radius: 12px;
+}
+
+.previsao-cabecalho {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.previsao-subtitulo {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--color-accent);
+}
+
+.previsao-cabecalho h3 {
+  margin-top: 5px;
+  color: var(--color-text);
+  font-size: var(--text-lg);
+}
+
+.previsao-cabecalho p {
+  margin-top: 4px;
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  text-transform: capitalize;
+}
+
+.previsao-icone {
+  font-size: 32px;
+}
+
+.previsao-condicao {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  background: #f7f9f7;
+  border-radius: 9px;
+}
+
+.condicao-icone {
+  font-size: 30px;
+}
+
+.previsao-condicao div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.previsao-condicao strong {
+  color: var(--color-text);
+  font-size: var(--text-sm);
+}
+
+.previsao-condicao span:not(.condicao-icone) {
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+.previsao-temperatura {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.previsao-temperatura div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.previsao-temperatura span {
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+.previsao-temperatura strong {
+  color: var(--color-text);
+  font-size: var(--text-2xl);
+}
+
+.previsao-indicadores {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--color-border);
+}
+
+.indicador-clima {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.indicador-clima > span {
+  font-size: 18px;
+}
+
+.indicador-clima div {
+  display: flex;
+  flex: 1;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.indicador-clima small {
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+.indicador-clima strong {
+  color: var(--color-text);
+  font-size: var(--text-xs);
+}
+
+.previsao-fonte {
+  align-self: flex-start;
+  color: var(--color-text-muted);
+  font-size: 10px;
+  text-decoration: underline;
+}
+
+.previsao-fonte:hover {
+  color: var(--color-accent);
+}
+
+.previsao-estado {
+  padding: 20px 10px;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  text-align: center;
+}
+
+.previsao-estado.erro {
+  color: var(--color-danger);
+}
