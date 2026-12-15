@@ -1,58 +1,177 @@
 :host {
   display: block;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
 }
 
-.map-wrapper {
-  position: relative;
+.map-layout {
+  display: flex;
+  width: 100%;
+  min-height: 600px;
+  gap: 16px;
+  align-items: stretch;
 }
 
 .map-container {
   width: 100%;
-  height: 600px;
-  border-radius: 12px;
+  height: 100%;
+  min-height: 550px;
+  border-radius: var(--radius-md);
   overflow: hidden;
 }
 
-.map-legend {
-  position: absolute;
-  bottom: 20px;
-  right: 20px;
-  z-index: 1000;
+.painel-celula {
+  flex: 0 0 300px;
+  width: 300px;
+  min-height: 600px;
+  max-height: 600px;
+  overflow-y: auto;
 
+  padding: 20px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #1f2937;
+
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.painel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+}
+
+.subtitulo {
+  font-size: 10px;
+  font-weight: 700;
+  color: #64748b;
+  letter-spacing: 1px;
+}
+
+.painel-header h3 {
+  margin: 5px 0 0;
+  font-size: 18px;
+}
+
+.informacao {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 5px;
+  margin-bottom: 18px;
+}
 
-  padding: 12px 16px;
-  background: white;
+.informacao span {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.informacao strong {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.temperatura strong {
+  font-size: 24px;
+  color: #ea580c;
+}
+
+.painel-celula hr {
+  border: none;
+  border-top: 1px solid #e5e7eb;
+  margin: 22px 0;
+}
+
+.painel-celula h4 {
+  margin: 0 0 10px;
+  font-size: 14px;
+}
+
+.descricao {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #64748b;
+}
+
+.botao-simular {
+  width: 100%;
+  padding: 12px;
+  margin-top: 12px;
+  border: none;
   border-radius: 8px;
+  background: #2563eb;
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
 
-  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.3);
+.botao-simular:hover {
+  background: #1d4ed8;
+}
+
+.botao-voltar {
+  width: 100%;
+  padding: 11px;
+  margin-top: 18px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: white;
+  color: #374151;
+  cursor: pointer;
+}
+
+.opcao-intervencao {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 10px;
+  margin-top: 10px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+.opcao-intervencao > span {
+  font-size: 25px;
+}
+
+.opcao-intervencao div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.opcao-intervencao strong {
   font-size: 13px;
 }
 
-.legend-item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+.opcao-intervencao small {
+  font-size: 11px;
+  color: #64748b;
+  line-height: 1.4;
 }
 
-.legend-symbol {
-  display: inline-block;
-  width: 18px;
-  height: 12px;
+.aviso {
+  margin-top: 20px;
 }
 
-.municipal-boundary {
-  border: 2px solid #2563eb;
-  background: rgba(59, 130, 246, 0.15);
-}
+@media (max-width: 750px) {
+  .map-layout {
+    flex-direction: column;
+  }
 
-.center-point {
-  width: 12px;
-  height: 12px;
-  border: 2px solid white;
-  border-radius: 50%;
-  background: #2563eb;
-  box-shadow: 0 0 0 1px #2563eb;
+  .painel-celula {
+    flex: none;
+    width: auto;
+    min-height: auto;
+    max-height: 350px;
+  }
+
+  .map-container {
+    flex: none;
+    width: 100%;
+    height: 500px;
+  }
 }

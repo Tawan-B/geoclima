@@ -3,23 +3,31 @@ import {
   Component,
   ElementRef,
   Input,
+  Output,
+  EventEmitter,
   OnDestroy,
-  ViewChild
+  ViewChild,
+  NgZone,
+  inject
 } from '@angular/core';
 
+import { CelulaSelecionada } from '../../models/celula-selecionada.model';
+
 import * as L from 'leaflet';
+
 import { Mapa as MapaConfig } from '../../models/municipio.model';
 import { LimiteMunicipal } from '../../models/limite-municipal.model';
 import { CamadaTermica } from '../../models/camada-termica.model';
 
 @Component({
   selector: 'app-mapa',
-  standalone: true,
   imports: [],
   templateUrl: './mapa.html',
   styleUrl: './mapa.css'
 })
 export class Mapa implements AfterViewInit, OnDestroy {
+
+  private zone = inject(NgZone);
 
   @Input({ required: true })
   configuracao!: MapaConfig;
@@ -38,6 +46,18 @@ export class Mapa implements AfterViewInit, OnDestroy {
 
   private mapa!: L.Map;
 
+  private camadaTermicaLayer!: L.GeoJSON;
+
+  private camadaSelecionada: L.Path | null = null;
+
+    @Output()
+  celulaSelecionadaChange = new EventEmitter<CelulaSelecionada>();
+
+  @Output()
+  solicitarIntervencao = new EventEmitter<void>();
+
+  tipoPainel: 'celula' | 'intervencao' = 'celula';
+
   ngAfterViewInit(): void {
     this.inicializarMapa();
   }
@@ -51,7 +71,9 @@ export class Mapa implements AfterViewInit, OnDestroy {
       dragging: true
     }).setView([latitude, longitude], zoom);
 
-    // Mapa base
+    const paneReferencia = this.mapa.createPane('referenciaPane');
+    paneReferencia.style.zIndex = '625';
+
     const mapaBase = L.tileLayer(
       'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
       {
@@ -59,21 +81,19 @@ export class Mapa implements AfterViewInit, OnDestroy {
       }
     ).addTo(this.mapa);
 
-    // Camadas geográficas
     const camadaLimite = this.criarCamadaLimite();
-    const camadaTermica = this.criarCamadaTermica();
 
-    camadaTermica.addTo(this.mapa);
+    this.camadaTermicaLayer = this.criarCamadaTermica();
+
     camadaLimite.addTo(this.mapa);
 
-    // Controle de camadas
     L.control.layers(
       {
         'OpenStreetMap': mapaBase
       },
       {
         'Limite municipal': camadaLimite,
-        'Temperatura de superfície': camadaTermica
+        'Temperatura de superfície': this.camadaTermicaLayer
       },
       {
         collapsed: false
@@ -109,26 +129,95 @@ export class Mapa implements AfterViewInit, OnDestroy {
 
         return {
           color: '#ffffff',
-          weight: 0.4,
+          weight: 0.7,
+          opacity: 0.9,
           fillColor: this.obterCorTemperatura(temperatura),
-          fillOpacity: 0.65
+          fillOpacity: 0.8
         };
       },
 
       onEachFeature: (feature, layer) => {
-        const { nome, temperatura, unidade } = feature.properties;
 
-        layer.bindPopup(`
-          <strong>${nome}</strong><br>
-          Temperatura: ${temperatura} ${unidade}
-        `);
+        const { areaId, nome, temperatura, unidade } = feature.properties;
+
+        const popup = document.createElement('div');
+
+        const titulo = document.createElement('strong');
+        titulo.textContent = nome;
+
+        const identificador = document.createElement('p');
+        identificador.textContent = `ID: ${areaId}`;
+
+        const informacaoTemperatura = document.createElement('p');
+        informacaoTemperatura.textContent =
+          `Temperatura: ${temperatura} ${unidade}`;
+
+        const botao = document.createElement('button');
+        botao.textContent = 'Simular intervenção';
+        botao.className = 'botao-simular';
+
+        botao.addEventListener('click', () => {
+        this.zone.run(() => {
+          this.solicitarIntervencao.emit();
+          this.mapa.closePopup();
+        });
+      });
+
+        popup.append(
+          titulo,
+          informacaoTemperatura,
+          botao
+        );
+
+        layer.bindPopup(popup);
+
+        layer.on('click', () => {
+          this.selecionarCelula(feature, layer);
+        });
+
       }
 
     });
   }
 
+  private selecionarCelula(feature: any, layer: L.Layer): void {
+
+    console.log('CLIQUE DETECTADO:', feature.properties);
+
+    const propriedades = feature.properties;
+
+    if (this.camadaSelecionada) {
+      this.camadaTermicaLayer.resetStyle(this.camadaSelecionada);
+    }
+
+    if (layer instanceof L.Path) {
+      this.camadaSelecionada = layer;
+
+      layer.setStyle({
+        color: '#ffffff',
+        weight: 3,
+        opacity: 1,
+        fillOpacity: 1
+      });
+
+      layer.bringToFront();
+    }
+
+    this.zone.run(() => {
+      const celula: CelulaSelecionada = {
+        areaId: propriedades.areaId,
+        nome: propriedades.nome,
+        temperatura: propriedades.temperatura,
+        unidade: propriedades.unidade
+      };
+
+      this.celulaSelecionadaChange.emit(celula);
+    });
+  }
+
   private adicionarMarcador(latitude: number, longitude: number): void {
     L.circleMarker([latitude, longitude], {
+      pane: 'referenciaPane',
       radius: 9,
       color: '#ffffff',
       weight: 3,
@@ -136,7 +225,10 @@ export class Mapa implements AfterViewInit, OnDestroy {
       fillOpacity: 1
     })
       .addTo(this.mapa)
-      .bindPopup(`<strong>${this.nomeMunicipio}</strong><br>Centro de referência`);
+      .bindPopup(`
+        <strong>${this.nomeMunicipio}</strong><br>
+        Centro de referência
+      `);
   }
 
   private obterCorTemperatura(temperatura: number): string {

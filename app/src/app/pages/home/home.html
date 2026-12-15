@@ -1,18 +1,104 @@
-<main>
-  <h1>GeoClima</h1>
+<main class="home">
+
+  <header class="cabecalho">
+    <div class="cabecalho-identidade">
+      <div class="logo">G</div>
+
+      <div>
+        <h1>GeoClima</h1>
+        <p>Monitoramento e simulação ambiental urbana</p>
+      </div>
+    </div>
+
+    @if (municipio) {
+      <div class="municipio-atual">
+        <span>ÁREA DE ANÁLISE</span>
+        <strong>{{ municipio.nome }} - {{ municipio.uf }}</strong>
+      </div>
+    }
+  </header>
 
   @if (carregando()) {
-    <p>Carregando município...</p>
+    <div class="estado-carregamento">
+      <p>Carregando dados geográficos...</p>
+    </div>
   } @else if (erro) {
-    <p>{{ erro }}</p>
+    <div class="estado-erro">
+      <p>{{ erro }}</p>
+    </div>
   } @else if (municipio && limiteMunicipal && camadaTermica) {
-    <h2>{{ municipio.nome }} - {{ municipio.uf }}</h2>
 
-    <app-mapa
-      [configuracao]="municipio.mapa"
-      [nomeMunicipio]="municipio.nome"
-      [limite]="limiteMunicipal"
-      [camadaTermica]="camadaTermica"
-    />
+    <div class="workspace">
+
+      <aside class="coluna-esquerda">
+
+        @if (mostrarIntervencao && celulaSelecionada) {
+          <app-intervencao
+            [celula]="celulaSelecionada"
+            (fechar)="fecharIntervencao()"
+          />
+        }
+
+      </aside>
+
+      <section class="coluna-mapa">
+
+        <div class="mapa-header">
+          <div>
+            <span class="mapa-subtitulo">VISUALIZAÇÃO GEOGRÁFICA</span>
+            <h2>Mapa de temperatura</h2>
+          </div>
+
+          <span class="mapa-status">
+            <span class="status-indicador"></span>
+            Dados disponíveis
+          </span>
+        </div>
+
+        <app-mapa
+          [configuracao]="municipio.mapa"
+          [nomeMunicipio]="municipio.nome"
+          [limite]="limiteMunicipal"
+          [camadaTermica]="camadaTermica"
+          (celulaSelecionadaChange)="selecionarCelula($event)"
+          (solicitarIntervencao)="abrirIntervencao()"
+        />
+
+        <div class="mapa-legenda">
+          <span>Temperatura de superfície</span>
+          <div class="legenda-escala">
+            <span>26 °C</span>
+            <div class="legenda-gradiente"></div>
+            <span>36 °C</span>
+          </div>
+        </div>
+
+      </section>
+
+      <aside class="coluna-direita">
+
+        <div class="painel-futuro">
+          <span class="painel-tag">EM DESENVOLVIMENTO</span>
+          <h3>Informações ambientais</h3>
+          <p>
+            Indicadores, curiosidades e dados ambientais da região
+            selecionada aparecerão aqui.
+          </p>
+        </div>
+
+        <div class="painel-futuro">
+          <span class="painel-tag">EM DESENVOLVIMENTO</span>
+          <h3>Condições climáticas</h3>
+          <p>
+            Futuramente, esta área poderá apresentar dados
+            meteorológicos e previsões.
+          </p>
+        </div>
+
+      </aside>
+
+    </div>
+
   }
+
 </main>

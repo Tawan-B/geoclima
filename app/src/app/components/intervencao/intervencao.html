@@ -1,0 +1,65 @@
+<aside class="painel-intervencao">
+
+  <div class="intervencao-cabecalho">
+    <div class="intervencao-icone">🌱</div>
+
+    <div>
+      <span class="intervencao-subtitulo">SIMULAÇÃO AMBIENTAL</span>
+      <h2>Nova intervenção</h2>
+    </div>
+  </div>
+
+  <div class="celula-resumo">
+    <span class="resumo-label">REGIÃO SELECIONADA</span>
+    <strong>{{ celula.nome }}</strong>
+
+    <div class="resumo-temperatura">
+      <span>Temperatura atual</span>
+      <strong>{{ celula.temperatura | number:'1.2-2' }} {{ celula.unidade }}</strong>
+    </div>
+  </div>
+
+  <div class="intervencao-conteudo">
+    <div>
+      <h3>Intervenções disponíveis</h3>
+      <p>Selecione uma ação para modificar as características ambientais da região.</p>
+    </div>
+
+    <div class="opcao-intervencao">
+      <div class="opcao-icone">🌳</div>
+
+      <div class="opcao-texto">
+        <strong>Arborização</strong>
+        <small>Aumentar a cobertura de árvores na região.</small>
+      </div>
+
+      <span class="opcao-seta">›</span>
+    </div>
+
+    <div class="opcao-intervencao">
+      <div class="opcao-icone">🌿</div>
+
+      <div class="opcao-texto">
+        <strong>Ampliação de área verde</strong>
+        <small>Adicionar ou ampliar espaços vegetados.</small>
+      </div>
+
+      <span class="opcao-seta">›</span>
+    </div>
+
+    <div class="aviso-intervencao">
+      <strong>Sobre as simulações</strong>
+      <p>
+        Os resultados serão estimativas baseadas nas intervenções
+        aplicadas à célula selecionada.
+      </p>
+    </div>
+  </div>
+
+  <button
+    class="botao-voltar"
+    (click)="fechar.emit()">
+    ← Voltar ao mapa
+  </button>
+
+</aside>

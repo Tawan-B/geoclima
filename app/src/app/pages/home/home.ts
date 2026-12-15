@@ -6,9 +6,11 @@ import { finalize, forkJoin } from 'rxjs';
 import { LimiteMunicipal } from '../../models/limite-municipal.model';
 import { CamadaGeograficaService } from '../../services/camada-geografica.service';
 import { CamadaTermica } from '../../models/camada-termica.model';
+import { Intervencao } from '../../components/intervencao/intervencao';
+import { CelulaSelecionada } from '../../models/celula-selecionada.model';
 
 @Component({
-  imports: [Mapa],
+  imports: [Mapa, Intervencao],
   selector: 'app-home',
   styleUrl: './home.css',
   templateUrl: './home.html',
@@ -27,6 +29,11 @@ export class Home implements OnInit {
   private camadaGeograficaService = inject(CamadaGeograficaService);
 
   camadaTermica: CamadaTermica | null = null;
+
+
+  celulaSelecionada: CelulaSelecionada | null = null;
+
+  mostrarIntervencao = false;
 
   ngOnInit(): void {
 
@@ -52,5 +59,17 @@ export class Home implements OnInit {
         this.erro = 'Não foi possível carregar os dados do município.';
       }
     });
+  }
+
+  selecionarCelula(celula: CelulaSelecionada): void {
+    this.celulaSelecionada = celula;
+  }
+
+  abrirIntervencao(): void {
+    this.mostrarIntervencao = true;
+  }
+
+  fecharIntervencao(): void {
+    this.mostrarIntervencao = false;
   }
 }
