@@ -12,6 +12,7 @@ import {
 } from '@angular/core';
 
 import { CelulaSelecionada } from '../../models/celula-selecionada.model';
+import { contextoDaCelula } from '../../contexto/contexto-celula';
 
 import * as L from 'leaflet';
 
@@ -138,41 +139,26 @@ export class Mapa implements AfterViewInit, OnDestroy {
 
       onEachFeature: (feature, layer) => {
 
-        const { areaId, nome, temperatura, unidade } = feature.properties;
+        const { nome, temperatura, unidade } = feature.properties;
 
-        const popup = document.createElement('div');
+        const popup = this.montarPopup(
+          nome,
+          temperatura,
+          unidade,
+          () => {
+            this.selecionarCelula(feature, layer);
 
-        const titulo = document.createElement('strong');
-        titulo.textContent = nome;
-
-        const identificador = document.createElement('p');
-        identificador.textContent = `ID: ${areaId}`;
-
-        const informacaoTemperatura = document.createElement('p');
-        informacaoTemperatura.textContent =
-          `Temperatura: ${temperatura} ${unidade}`;
-
-        const botao = document.createElement('button');
-        botao.textContent = 'Simular intervenção';
-        botao.className = 'botao-simular';
-
-        botao.addEventListener('click', (evento) => {
-          L.DomEvent.stopPropagation(evento);
-
-          this.selecionarCelula(feature, layer);
-
-          this.zone.run(() => {
-            this.solicitarIntervencao.emit();
-          });
-        });
-
-        popup.append(
-          titulo,
-          informacaoTemperatura,
-          botao
+            this.zone.run(() => {
+              this.solicitarIntervencao.emit();
+            });
+          }
         );
 
-        layer.bindPopup(popup);
+        layer.bindPopup(popup, {
+          maxWidth: 280,
+          minWidth: 220,
+          autoPan: false,
+        });
 
         layer.on('click', () => {
           this.selecionarCelula(feature, layer);
@@ -180,6 +166,69 @@ export class Mapa implements AfterViewInit, OnDestroy {
 
       }
 
+    });
+  }
+
+  private montarPopup(
+    nome: string,
+    temperatura: number,
+    unidade: string,
+    aoSimular: () => void
+  ): HTMLElement {
+    const popup = document.createElement('div');
+    popup.className = 'celula-popup';
+
+    const etiqueta = document.createElement('span');
+    etiqueta.className = 'celula-popup-tag';
+    etiqueta.textContent = 'SUPERFÍCIE';
+
+    const titulo = document.createElement('strong');
+    titulo.textContent = nome;
+
+    const temperaturaEl = document.createElement('p');
+    temperaturaEl.className = 'celula-popup-temp';
+
+    const valor = document.createElement('b');
+    valor.textContent = `${this.formatarTemperatura(temperatura)} ${unidade}`;
+    temperaturaEl.append(valor);
+
+    popup.append(etiqueta, titulo, temperaturaEl);
+
+    const contexto = contextoDaCelula(nome, temperatura);
+
+    if (contexto) {
+      const nota = document.createElement('div');
+      nota.className = `celula-popup-nota ${contexto.tipo}`;
+
+      const lugar = document.createElement('span');
+      lugar.className = 'celula-popup-lugar';
+      lugar.textContent = contexto.lugar;
+
+      const texto = document.createElement('p');
+      texto.textContent = contexto.texto;
+
+      nota.append(lugar, texto);
+      popup.append(nota);
+    }
+
+    const botao = document.createElement('button');
+    botao.textContent = 'Simular intervenção';
+    botao.className = 'botao-simular';
+
+    botao.addEventListener('click', (evento) => {
+      L.DomEvent.stopPropagation(evento);
+      aoSimular();
+    });
+
+    popup.append(botao);
+
+    return popup;
+  }
+
+  private formatarTemperatura(temperatura: number): string {
+    return temperatura.toLocaleString('pt-BR', {
+      minimumFractionDigits: 1,
+      maximumFractionDigits: 1,
     });
   }
 
@@ -202,11 +251,61 @@ export class Mapa implements AfterViewInit, OnDestroy {
         areaId: propriedades.areaId,
         nome: propriedades.nome,
         temperatura: propriedades.temperatura,
+        temperaturaBase: this.temperaturaBase(propriedades),
         unidade: propriedades.unidade
       };
 
       this.celulaSelecionadaChange.emit(celula);
     });
+  }
+
+  aplicarTemperatura(areaId: string, temperatura: number): void {
+    this.camadaTermicaLayer.eachLayer((layer) => {
+      const feature = (layer as L.GeoJSON).feature as {
+        properties?: {
+          areaId?: string;
+          unidade?: string;
+          temperatura?: number;
+          temperaturaBase?: number;
+        };
+      } | undefined;
+      const propriedades = feature?.properties;
+
+      if (!propriedades || propriedades.areaId !== areaId) {
+        return;
+      }
+
+      this.temperaturaBase(propriedades);
+      propriedades.temperatura = temperatura;
+
+      if (layer instanceof L.Path) {
+        layer.setStyle({
+          fillColor: this.obterCorTemperatura(temperatura)
+        });
+      }
+
+      const conteudo = layer.getPopup()?.getContent();
+
+      if (conteudo instanceof HTMLElement) {
+        const valor = conteudo.querySelector('.celula-popup-temp b');
+
+        if (valor) {
+          valor.textContent =
+            `${this.formatarTemperatura(temperatura)} ${propriedades.unidade}`;
+        }
+      }
+    });
+  }
+
+  private temperaturaBase(propriedades: {
+    temperatura?: number;
+    temperaturaBase?: number;
+  }): number {
+    if (typeof propriedades.temperaturaBase !== 'number') {
+      propriedades.temperaturaBase = propriedades.temperatura ?? 0;
+    }
+
+    return propriedades.temperaturaBase;
   }
 
   private adicionarMarcador(latitude: number, longitude: number): void {
@@ -227,11 +326,11 @@ export class Mapa implements AfterViewInit, OnDestroy {
 
   private obterCorTemperatura(temperatura: number): string {
 
-    if (temperatura < 28) return '#2563eb';
-    if (temperatura < 30) return '#38bdf8';
-    if (temperatura < 32) return '#34d399';
-    if (temperatura < 34) return '#facc15';
-    if (temperatura < 36) return '#f97316';
+    if (temperatura < 27.6) return '#2563eb';
+    if (temperatura < 28.5) return '#38bdf8';
+    if (temperatura < 29.5) return '#34d399';
+    if (temperatura < 30.5) return '#facc15';
+    if (temperatura < 31.1) return '#f97316';
 
     return '#dc2626';
   }

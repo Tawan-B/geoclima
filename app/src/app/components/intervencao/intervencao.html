@@ -16,9 +16,16 @@
     <div class="resumo-temperatura">
       <span>Temperatura original</span>
       <strong>
-        {{ celula.temperatura | number:'1.2-2' }} {{ celula.unidade }}
+        {{ celula.temperaturaBase | number:'1.2-2' }} {{ celula.unidade }}
       </strong>
     </div>
+
+    @if (contexto) {
+      <div class="contexto-celula" [class.calor]="contexto.tipo === 'calor'">
+        <span>{{ contexto.lugar }}</span>
+        <p>{{ contexto.texto }}</p>
+      </div>
+    }
   </div>
 
   <div class="intervencao-conteudo">

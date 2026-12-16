@@ -36,6 +36,7 @@
           <app-intervencao
             [celula]="celulaSelecionada"
             (fechar)="fecharIntervencao()"
+            (temperaturaSimulada)="atualizarTemperaturaSimulada($event)"
           />
         }
 
@@ -64,7 +65,7 @@
           <div class="legenda-escala">
             <span>26 °C</span>
             <div class="legenda-gradiente"></div>
-            <span>36 °C</span>
+            <span>32 °C</span>
           </div>
         </div>
 
@@ -74,14 +75,7 @@
 
         <app-previsao-card />
 
-        <div class="painel-futuro">
-          <span class="painel-tag">EM DESENVOLVIMENTO</span>
-          <h3>Informações ambientais</h3>
-          <p>
-            Indicadores, curiosidades e dados ambientais da região
-            selecionada aparecerão aqui.
-          </p>
-        </div>
+        <app-panorama-termico [camada]="camadaTermica" />
 
       </aside>
 
