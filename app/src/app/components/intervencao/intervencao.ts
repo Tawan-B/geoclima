@@ -10,6 +10,7 @@ import {
 import { DecimalPipe } from '@angular/common';
 
 import { CelulaSelecionada } from '../../models/celula-selecionada.model';
+import { contextoDaCelula } from '../../contexto/contexto-celula';
 
 @Component({
   selector: 'app-intervencao',
@@ -25,6 +26,9 @@ export class Intervencao implements OnChanges {
   @Output()
   fechar = new EventEmitter<void>();
 
+  @Output()
+  temperaturaSimulada = new EventEmitter<number>();
+
   coberturaArborea = 0;
 
   readonly coberturaMaxima = 60;
@@ -36,12 +40,16 @@ export class Intervencao implements OnChanges {
   }
 
   get temperaturaProjetada(): number {
-    return this.celula.temperatura - this.reducaoTemperatura;
+    return this.celula.temperaturaBase - this.reducaoTemperatura;
+  }
+
+  get contexto() {
+    return contextoDaCelula(this.celula.nome, this.celula.temperaturaBase);
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    if (changes['celula'] && !changes['celula'].firstChange) {
-      this.coberturaArborea = 0;
+    if (changes['celula']) {
+      this.sincronizarCobertura();
     }
   }
 
@@ -49,6 +57,19 @@ export class Intervencao implements OnChanges {
     const input = event.target as HTMLInputElement;
 
     this.coberturaArborea = Number(input.value);
+    this.temperaturaSimulada.emit(this.temperaturaProjetada);
+  }
+
+  private sincronizarCobertura(): void {
+    const reducao = Math.max(
+      0,
+      this.celula.temperaturaBase - this.celula.temperatura
+    );
+
+    this.coberturaArborea = Math.min(
+      this.coberturaMaxima,
+      (reducao / this.reducaoMaxima) * this.coberturaMaxima
+    );
   }
 
   
