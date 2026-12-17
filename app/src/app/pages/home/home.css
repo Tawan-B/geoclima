@@ -1,12 +1,227 @@
-main {
-  padding: 24px;
-  font-family: Arial, sans-serif;
+:host {
+  display: block;
+  min-height: 100vh;
 }
 
-h1 {
-  color: #256b55;
+.home {
+  width: 100%;
+  min-height: 100vh;
 }
 
-section {
-  margin-top: 24px;
+.cabecalho {
+  min-height: 82px;
+  padding: 16px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: var(--shadow-header);
+}
+
+.cabecalho-identidade {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 11px;
+  background: var(--color-accent);
+  color: white;
+
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.cabecalho-identidade h1 {
+  color: var(--color-text-strong);
+  font-size: var(--text-xl);
+  font-weight: 800;
+}
+
+.cabecalho-identidade p {
+  margin-top: 3px;
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+.municipio-atual {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.municipio-atual span {
+  color: var(--color-text-muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.municipio-atual strong {
+  font-size: var(--text-sm);
+  color: var(--color-text-strong);
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: 290px minmax(0, 1fr) 280px;
+  gap: 18px;
+
+  width: 100%;
+  max-width: 1800px;
+  min-height: calc(100vh - 82px);
+  margin: 0 auto;
+  padding: 22px;
+}
+
+.coluna-esquerda,
+.coluna-direita,
+.coluna-mapa {
+  min-width: 0;
+}
+
+.coluna-esquerda,
+.coluna-direita {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.coluna-mapa {
+  display: flex;
+  flex-direction: column;
+  min-height: 650px;
+  padding: 16px;
+
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.mapa-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.mapa-subtitulo {
+  color: var(--color-text-muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.mapa-header h2 {
+  margin-top: 4px;
+  font-size: var(--text-lg);
+  color: var(--color-text-strong);
+}
+
+.status-indicador {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+.mapa-legenda {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--color-border);
+
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+.legenda-escala {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legenda-gradiente {
+  width: 120px;
+  height: 9px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    #2563eb,
+    #38bdf8,
+    #34d399,
+    #facc15,
+    #f97316,
+    #dc2626
+  );
+}
+
+.estado-carregamento,
+.estado-erro {
+  padding: 60px 20px;
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+@media (max-width: 1250px) {
+  .workspace {
+    grid-template-columns: 260px minmax(0, 1fr);
+  }
+
+  .coluna-direita {
+    display: none;
+  }
+}
+
+@media (max-width: 800px) {
+  .workspace {
+    display: flex;
+    flex-direction: column;
+    padding: 14px;
+  }
+
+  .coluna-esquerda {
+    order: 2;
+  }
+
+  .coluna-mapa {
+    order: 1;
+    min-height: 550px;
+  }
+}
+
+@media (max-width: 500px) {
+  .cabecalho {
+    padding: 14px 16px;
+  }
+
+  .municipio-atual {
+    display: none;
+  }
+
+  .mapa-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .mapa-legenda {
+    align-items: flex-start;
+    flex-direction: column;
+  }
 }

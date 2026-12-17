@@ -1,0 +1,355 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.painel-intervencao {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  padding: 20px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.intervencao-cabecalho {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.intervencao-icone {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 10px;
+  background: var(--color-accent-soft);
+  font-size: 21px;
+}
+
+.intervencao-subtitulo {
+  color: var(--color-accent);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.intervencao-cabecalho h2 {
+  margin-top: 3px;
+  color: var(--color-text-strong);
+  font-size: var(--text-lg);
+}
+
+.celula-resumo {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 15px;
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-soft);
+}
+
+.resumo-label {
+  color: var(--color-text-muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+}
+
+.celula-resumo > strong {
+  color: var(--color-text-strong);
+  font-size: var(--text-base);
+}
+
+.resumo-temperatura {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 7px;
+  padding-top: 10px;
+  border-top: 1px solid var(--color-border);
+}
+
+.resumo-temperatura span {
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+.resumo-temperatura strong {
+  color: var(--color-accent);
+  font-size: var(--text-sm);
+}
+
+.contexto-celula {
+  margin-top: 4px;
+  padding-top: 10px;
+  border-top: 1px solid var(--color-border);
+}
+
+.contexto-celula span {
+  color: var(--color-accent);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.contexto-celula.calor span {
+  color: var(--color-warning);
+}
+
+.contexto-celula p {
+  margin-top: 6px;
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+}
+
+.intervencao-conteudo {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.intervencao-conteudo h3 {
+  color: var(--color-text-strong);
+  font-size: var(--text-sm);
+}
+
+.intervencao-conteudo > div:first-child p {
+  margin-top: 5px;
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+}
+
+.opcao-intervencao {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, transform 0.2s;
+}
+
+.opcao-intervencao:hover {
+  border-color: var(--color-accent);
+  background: var(--color-accent-soft);
+  transform: translateY(-1px);
+}
+
+.opcao-icone {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 9px;
+  background: var(--color-accent-soft);
+  font-size: 19px;
+}
+
+.opcao-texto {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.opcao-texto strong {
+  color: var(--color-text-strong);
+  font-size: var(--text-xs);
+}
+
+.opcao-texto small {
+  color: var(--color-text-muted);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.opcao-seta {
+  color: var(--color-text-subtle);
+  font-size: 22px;
+}
+
+.aviso-intervencao {
+  padding: 12px;
+  border: 1px solid #dbeafe;
+  border-radius: var(--radius-md);
+  background: var(--color-info-bg);
+}
+
+.aviso-intervencao strong {
+  color: var(--color-info);
+  font-size: var(--text-xs);
+}
+
+.aviso-intervencao p {
+  margin-top: 5px;
+  color: var(--color-text-secondary);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+
+.botao-voltar {
+  width: 100%;
+  padding: 11px;
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-soft);
+  color: var(--color-text-secondary);
+
+  font-size: var(--text-xs);
+  font-weight: 600;
+
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.botao-voltar:hover {
+  border-color: var(--color-accent);
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+.intervencao-selecao {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 14px;
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.opcao-titulo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.opcao-status {
+  margin-left: auto;
+  padding: 4px 7px;
+  border-radius: 999px;
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+  font-size: 9px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.controle-cobertura {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.controle-cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.controle-cabecalho label {
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+.controle-cabecalho strong {
+  color: var(--color-accent);
+  font-size: var(--text-lg);
+}
+
+.controle-cobertura input[type="range"] {
+  width: 100%;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+}
+
+.controle-limites {
+  display: flex;
+  justify-content: space-between;
+  color: var(--color-text-muted);
+  font-size: 10px;
+}
+
+/* Resultado */
+
+.resultado-simulacao {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 13px;
+  border-radius: var(--radius-md);
+  background: var(--color-accent-soft);
+}
+
+.resultado-titulo {
+  color: var(--color-accent);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+}
+
+.resultado-linha,
+.resultado-temperatura {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.resultado-linha span,
+.resultado-temperatura span {
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+}
+
+.valor-reducao {
+  color: var(--color-accent);
+  font-size: var(--text-sm);
+}
+
+.resultado-temperatura {
+  padding-top: 10px;
+  border-top: 1px solid rgba(35, 122, 80, 0.2);
+}
+
+.resultado-temperatura strong {
+  color: var(--color-accent-hover);
+  font-size: var(--text-lg);
+}
+
+/* Segunda opção */
+
+.opcao-indisponivel {
+  cursor: default;
+  opacity: 0.8;
+}
+
+.opcao-indisponivel:hover {
+  transform: none;
+  border-color: var(--color-border);
+  background: var(--color-surface);
+}
