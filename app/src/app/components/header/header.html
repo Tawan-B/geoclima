@@ -1,0 +1,29 @@
+<header class="header">
+  <div class="header-identidade">
+    <div class="logo" aria-hidden="true">G</div>
+
+    <div>
+      <h1>GeoClima</h1>
+      <p>Monitoramento e simulação ambiental urbana</p>
+    </div>
+  </div>
+
+  <nav class="abas" aria-label="Seções do projeto">
+    <a
+      routerLink="/"
+      routerLinkActive="ativa"
+      [routerLinkActiveOptions]="{ exact: true }">
+      Home
+    </a>
+    <a routerLink="/educacional" routerLinkActive="ativa">
+      Educacional
+    </a>
+  </nav>
+
+  @if (municipio(); as area) {
+    <div class="municipio-atual">
+      <span>ÁREA DE ANÁLISE</span>
+      <strong>{{ area.nome }} - {{ area.uf }}</strong>
+    </div>
+  }
+</header>
