@@ -1,0 +1,94 @@
+<section class="previsao-card">
+
+  <div class="previsao-cabecalho">
+    <div>
+      <span class="previsao-subtitulo">CLIMA</span>
+      <h3>Previsão do tempo</h3>
+      <p>Amanhã, {{ dataFormatada }}</p>
+    </div>
+
+    <span class="previsao-icone">🌤️</span>
+  </div>
+
+  @if (carregando()) {
+
+    <div class="previsao-estado">
+      Consultando previsão meteorológica...
+    </div>
+
+  } @else if (erro) {
+
+    <div class="previsao-estado erro">
+      Não foi possível carregar a previsão do tempo.
+    </div>
+
+  } @else if (previsao) {
+
+    <div class="previsao-condicao">
+      <span class="condicao-icone">{{ iconeClima }}</span>
+
+      <div>
+        <strong>{{ descricaoClima }}</strong>
+        <span>Campina Grande - PB</span>
+      </div>
+    </div>
+
+    <div class="previsao-temperatura">
+      <div>
+        <span>Máxima</span>
+        <strong>
+          {{ previsao.temperaturaMaxima | number:'1.0-0' }}°
+        </strong>
+      </div>
+
+      <div>
+        <span>Mínima</span>
+        <strong>
+          {{ previsao.temperaturaMinima | number:'1.0-0' }}°
+        </strong>
+      </div>
+    </div>
+
+    <div class="previsao-indicadores">
+
+      <div class="indicador-clima">
+        <span>🌧️</span>
+        <div>
+          <small>Chance de chuva</small>
+          <strong>{{ previsao.probabilidadeChuva }}%</strong>
+        </div>
+      </div>
+
+      <div class="indicador-clima">
+        <span>💧</span>
+        <div>
+          <small>Precipitação</small>
+          <strong>
+            {{ previsao.precipitacao | number:'1.1-1' }} mm
+          </strong>
+        </div>
+      </div>
+
+      <div class="indicador-clima">
+        <span>💨</span>
+        <div>
+          <small>Vento máximo</small>
+          <strong>
+            {{ previsao.velocidadeVento | number:'1.0-0' }} km/h
+          </strong>
+        </div>
+      </div>
+
+    </div>
+
+  }
+
+  <a
+    class="previsao-fonte"
+    href="https://open-meteo.com/"
+    target="_blank"
+    rel="noopener noreferrer">
+    Dados meteorológicos por Open-Meteo
+  </a>
+
+</section>

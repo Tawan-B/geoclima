@@ -1,0 +1,95 @@
+<section class="panorama-card">
+
+  <div class="panorama-cabecalho">
+    <div>
+      <span class="panorama-subtitulo">SUPERFÍCIE</span>
+      <h3>Panorama térmico</h3>
+      <p>Grade de análise da cidade</p>
+    </div>
+
+    <span class="panorama-icone" aria-hidden="true">🌡️</span>
+  </div>
+
+  @if (resumo(); as dados) {
+
+    <div class="panorama-media">
+      <span>Média municipal</span>
+      <strong>{{ dados.media | number:'1.1-1' }}°</strong>
+      <small>{{ classificacao() }}</small>
+    </div>
+
+    <div>
+      <div
+        class="distribuicao"
+        role="img"
+        [attr.aria-label]="
+          'Distribuição: ' +
+          (dados.percentualAmena | number:'1.0-0') + '% até 28,5 graus, ' +
+          (dados.percentualModerada | number:'1.0-0') + '% entre 28,5 e 30,5, ' +
+          (dados.percentualElevada | number:'1.0-0') + '% acima de 30,5'
+        ">
+        <span
+          class="faixa amena"
+          [style.width.%]="dados.percentualAmena">
+        </span>
+        <span
+          class="faixa moderada"
+          [style.width.%]="dados.percentualModerada">
+        </span>
+        <span
+          class="faixa elevada"
+          [style.width.%]="dados.percentualElevada">
+        </span>
+      </div>
+
+      <ul class="distribuicao-legenda">
+        <li>
+          <i class="marca amena"></i>
+          até 28,5° · {{ dados.percentualAmena | number:'1.0-0' }}%
+        </li>
+        <li>
+          <i class="marca moderada"></i>
+          28,5–30,5° · {{ dados.percentualModerada | number:'1.0-0' }}%
+        </li>
+        <li>
+          <i class="marca elevada"></i>
+          acima de 30,5° · {{ dados.percentualElevada | number:'1.0-0' }}%
+        </li>
+      </ul>
+    </div>
+
+    <div class="extremos">
+
+      <div class="extremo">
+        <span class="extremo-rotulo">Mais quente</span>
+        <strong [title]="dados.nomeMaisQuente">{{ dados.nomeMaisQuente }}</strong>
+        <span class="extremo-valor">
+          {{ dados.maxima | number:'1.1-1' }}{{ dados.unidade }}
+        </span>
+      </div>
+
+      <div class="extremo">
+        <span class="extremo-rotulo">Mais amena</span>
+        <strong [title]="dados.nomeMaisAmena">{{ dados.nomeMaisAmena }}</strong>
+        <span class="extremo-valor">
+          {{ dados.minima | number:'1.1-1' }}{{ dados.unidade }}
+        </span>
+      </div>
+
+    </div>
+
+    <p class="panorama-leitura">{{ leitura() }}</p>
+
+    <p class="panorama-nota">
+      {{ dados.total | number }} células. A mancha urbana aproxima o mapa de 2014; o interior é estimado.
+    </p>
+
+  } @else {
+
+    <div class="panorama-estado">
+      A grade térmica não tem células para resumir.
+    </div>
+
+  }
+
+</section>

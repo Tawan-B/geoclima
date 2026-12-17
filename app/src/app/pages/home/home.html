@@ -36,6 +36,7 @@
           <app-intervencao
             [celula]="celulaSelecionada"
             (fechar)="fecharIntervencao()"
+            (temperaturaSimulada)="atualizarTemperaturaSimulada($event)"
           />
         }
 
@@ -48,11 +49,6 @@
             <span class="mapa-subtitulo">VISUALIZAÇÃO GEOGRÁFICA</span>
             <h2>Mapa de temperatura</h2>
           </div>
-
-          <span class="mapa-status">
-            <span class="status-indicador"></span>
-            Dados disponíveis
-          </span>
         </div>
 
         <app-mapa
@@ -69,7 +65,7 @@
           <div class="legenda-escala">
             <span>26 °C</span>
             <div class="legenda-gradiente"></div>
-            <span>36 °C</span>
+            <span>32 °C</span>
           </div>
         </div>
 
@@ -77,23 +73,9 @@
 
       <aside class="coluna-direita">
 
-        <div class="painel-futuro">
-          <span class="painel-tag">EM DESENVOLVIMENTO</span>
-          <h3>Informações ambientais</h3>
-          <p>
-            Indicadores, curiosidades e dados ambientais da região
-            selecionada aparecerão aqui.
-          </p>
-        </div>
+        <app-previsao-card />
 
-        <div class="painel-futuro">
-          <span class="painel-tag">EM DESENVOLVIMENTO</span>
-          <h3>Condições climáticas</h3>
-          <p>
-            Futuramente, esta área poderá apresentar dados
-            meteorológicos e previsões.
-          </p>
-        </div>
+        <app-panorama-termico [camada]="camadaTermica" />
 
       </aside>
 

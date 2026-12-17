@@ -13,6 +13,7 @@ export interface FeatureTermica {
     areaId: string;
     nome: string;
     temperatura: number;
+    temperaturaBase?: number;
     unidade: string;
   };
 }
