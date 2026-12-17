@@ -1,23 +1,5 @@
 <main class="home">
 
-  <header class="cabecalho">
-    <div class="cabecalho-identidade">
-      <div class="logo">G</div>
-
-      <div>
-        <h1>GeoClima</h1>
-        <p>Monitoramento e simulação ambiental urbana</p>
-      </div>
-    </div>
-
-    @if (municipio) {
-      <div class="municipio-atual">
-        <span>ÁREA DE ANÁLISE</span>
-        <strong>{{ municipio.nome }} - {{ municipio.uf }}</strong>
-      </div>
-    }
-  </header>
-
   @if (carregando()) {
     <div class="estado-carregamento">
       <p>Carregando dados geográficos...</p>

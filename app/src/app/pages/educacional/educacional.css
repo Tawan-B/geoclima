@@ -1,0 +1,180 @@
+:host {
+  display: block;
+}
+
+.educacional {
+  width: min(1080px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 28px 0 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.capitulo {
+  padding: 28px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.capitulo-olho {
+  color: var(--color-accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.capitulo h2 {
+  margin-top: 6px;
+  color: var(--color-text-strong);
+  font-size: var(--text-2xl);
+  font-weight: 800;
+}
+
+.capitulo-lead {
+  max-width: 68ch;
+  margin-top: 10px;
+  color: var(--color-text-secondary);
+  font-size: var(--text-base);
+  line-height: 1.55;
+}
+
+.prancha {
+  margin-top: 22px;
+}
+
+.prancha img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--radius-md);
+  background: white;
+}
+
+.prancha figcaption {
+  margin-top: 12px;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  line-height: 1.45;
+}
+
+.explicacoes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.explicacoes article {
+  padding: 18px;
+  background: var(--color-surface-soft);
+  border-radius: var(--radius-md);
+}
+
+.explicacoes h3 {
+  color: var(--color-text-strong);
+  font-size: var(--text-lg);
+}
+
+.explicacoes p {
+  margin-top: 10px;
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+
+.explicacoes .arvore {
+  background: var(--color-accent-soft);
+  border-left: 4px solid var(--color-accent);
+}
+
+.casos {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.casos li {
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: 1;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--color-surface-soft);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.casos img {
+  width: 100%;
+  height: 52%;
+  flex: 0 0 52%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.caso-texto {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  padding: 14px 16px 16px;
+}
+
+.caso-lugar {
+  color: var(--color-accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.casos h3 {
+  margin-top: 4px;
+  color: var(--color-text-strong);
+  font-size: var(--text-lg);
+  line-height: 1.25;
+}
+
+.casos h3 a {
+  color: inherit;
+}
+
+.casos h3 a:hover {
+  text-decoration: underline;
+}
+
+.caso-texto p:not(.caso-lugar) {
+  margin-top: 8px;
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+@media (max-width: 800px) {
+  .educacional {
+    width: min(100% - 24px, 1080px);
+    padding-top: 16px;
+  }
+
+  .capitulo {
+    padding: 18px;
+  }
+
+  .explicacoes,
+  .casos {
+    grid-template-columns: 1fr;
+  }
+
+  .casos li {
+    aspect-ratio: auto;
+  }
+
+  .casos img {
+    height: 210px;
+  }
+}
